@@ -1,0 +1,302 @@
+:root {
+  /* =========================
+     COLOR SYSTEM
+  ========================= */
+  --color-primary: #394E65;      /* Blue Bottle Blue */
+  --color-secondary: #F5F5F5;    /* Fog Grey (밝은톤) */
+  --color-text: #111111;
+  --color-text-light: #666666;
+  --color-white: #ffffff;
+  --color-border: #e5e5e5;
+  --color-bg: #fdfbf7;
+
+  /* CTA */
+  --color-accent: #2F5B7C;
+
+  /* =========================
+     TYPOGRAPHY
+  ========================= */
+  --font-serif: "Chronicle Text", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 
+                "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* 기본 폰트 */
+  --font-base: var(--font-sans);
+
+  /* =========================
+     FONT SIZE (모듈화 중요)
+  ========================= */
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 28px;
+  --font-2xl: 36px;
+  --font-3xl: 48px;
+
+  /* =========================
+     LINE HEIGHT
+  ========================= */
+  --line-tight: 1.2;
+  --line-base: 1.5;
+  --line-loose: 1.8;
+
+  /* =========================
+     SPACING (8px 시스템)
+  ========================= */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* =========================
+     BORDER RADIUS
+  ========================= */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+
+  /* =========================
+     SHADOW
+  ========================= */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+
+  /* =========================
+     TRANSITION
+  ========================= */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+}
+*{margin: 0; padding: 0; box-sizing: border-box;}
+body {
+  font-family: var(--font-base);
+  font-size: var(--font-md);
+  line-height: var(--line-base);
+  color: var(--color-text);
+  background: var(--color-white);
+}
+
+/* 제목은 Serif (블루보틀 핵심 포인트) */
+h1, h2, h3 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: var(--line-tight);
+}
+
+h1 { font-size: var(--font-3xl); }
+h2 { font-size: var(--font-2xl); }
+h3 { font-size: var(--font-xl); }
+
+/* 텍스트 */
+p {
+  font-size: var(--font-md);
+  color: var(--color-text-light);
+}
+
+/* 버튼 (미니멀) */
+button {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+button:hover {
+  background: var(--color-accent);
+}
+li{ list-style: none;}
+a{text-decoration: none; color: var(--color-text)}
+header{
+    width: 100%;
+    height: 80px;
+    background:  var(--color-bg); 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+nav>ul{
+     display: flex;
+}
+nav>.mobileNav{
+    display: none;
+}
+nav>ul>li>a{
+    padding: 20px;
+    position: relative;
+    
+}
+nav>ul>li>a:after{
+    content: "";
+    position: absolute;
+    width: 0%;
+    height:1px;
+    top:45px;
+    left: 50%;
+    transition: 0.3s;
+    background: var(--color-text);
+}
+nav>ul>li:hover>a:after{
+    width: 100%;
+    left:0;
+}
+/* svg{fill:#111111} */
+#search{fill:var(--color-text)}
+.header-icon ul li svg{
+  transition: 0.3s;
+}
+.header-icon ul li svg:hover{
+  scale: 1.2;
+}
+.header-icon>ul{
+    display: flex;
+    gap:10px;
+}
+.header-icon>ul li{}
+.header-icon>ul li a{
+    padding: 10px;
+    display: inline-block;
+}
+
+.mainslider{
+  width: 100%;
+  height: 100vh;
+  background: url(../img/main\ image.jpg) no-repeat center center / cover;
+  position: relative;
+}
+
+.mainText{
+  position: absolute;
+  bottom: 20%;
+  left: 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  color: #fff;
+  
+}
+.mainText h2{
+  font-family: var(--font-base);
+}
+.mainText p{
+  font-size: 18px;
+  color: #ffffff;
+}
+.mainText button{
+  background: #ffffff;
+  color: #111111;
+  width: 250px;
+}
+
+.section-templete{
+  padding: 150px 0;
+  width: 100%;
+  height: auto;
+}
+.section-templete h3{
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+.section-templete h3 p{
+  font-size: 14px;
+  color: var(--color-text-light);
+}
+
+.swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      border-right: 1px solid #ddd;
+    }
+     .swiper-slide:last-child{
+        border-right: none;
+     }
+
+    .swiper-slide img {
+      display: block;
+      width: 50%;
+      height: 50%;
+      object-fit: cover;
+    }
+
+
+
+
+@media screen and (max-width: 1280px) {
+     nav>ul{
+        display: none;
+        width: 100%;
+        height: 100vh;
+        position: absolute;
+        top:80px;
+        left:-100%;
+        background: var(--color-bg);
+        padding: 30px 20px;
+        flex-direction: column;
+        z-index: 100;
+    }
+    nav>ul li{
+      height: 30px;
+      line-height: 30px;
+
+    }
+    nav>ul>li>a{
+        padding:0;       
+    }
+    nav>ul>li>a:after {
+        top: 20px;  
+    }
+    nav>.mobileNav{
+        display: block;
+    }
+}
+
+
+.gift-set{
+  width: 100%;
+  height: 908px;
+  background: #fff url(../img/HP_DECWK3_M3_Desktop_9b15db31-8471-45e0-a42b-2940718a01e5.jpg) no-repeat center center/cover;
+  padding: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gift-set div{}
+.gift-set .gift-set-text{
+  flex-grow: 1;
+}
+.gift-set .gift-set-text h2{
+  color: #fff;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.gift-set .gift-set-text h3{
+  color: #fff;
+  font-size: 18px;
+  line-height: 130%;   
+}
+
+.gift-set .gift-set-button button{
+   background: #fff;
+  color: #000;
+  padding: 15px 50px;
+}

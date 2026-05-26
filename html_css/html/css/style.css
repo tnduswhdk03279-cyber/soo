@@ -1,0 +1,7 @@
+.box{
+    border: 5px solid #ddd;
+    padding: 30px;
+    box-sizing: border-box;
+    width: 1440px;
+    margin: 20px auto;
+}
